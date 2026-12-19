@@ -58,3 +58,19 @@ Attributes:
 - updated_at
 
 ---
+
+
+## queries.sql Explanation
+
+All four queries are written in the queries.sql file, in order, and each one is labelled with a comment.
+
+---
+
+### Query 1: INNER JOIN
+Requirement:  
+Show every booking with booking ID, attendee’s name, event ID, event title, ticket quantity, original booking total, status. Include cancelled bookings and order by booking ID from lowest to highest.
+
+Explanation:  
+The bookings table is joined to users through user id and to events through event id, both with INNER JOIN. Every booking has a valid user and a valid event because of the foreign keys, so no booking is lost. Confirmed and cancelled both bookings appear, and ORDER BY booking ID gives the required order.
+
+---
