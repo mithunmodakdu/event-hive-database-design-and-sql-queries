@@ -1,7 +1,6 @@
 -- Query 1
 -- Booking history: every booking with booking ID, attendee’s name, event ID, event title, ticket quantity, original booking total, and status.
 -- INNER JOIN across all three tables, order by booking ID from lowest to highest.
-
 SELECT
   b.id AS booking_id,
   u.name AS attendee_name,
@@ -15,4 +14,26 @@ FROM
   INNER JOIN users AS u ON b.attendee_id = u.id
   INNER JOIN events AS e ON b.event_id = e.id
 ORDER BY
-  booking_id ASC;
+  b.id ASC;
+
+-- Query 2
+-- Events that have never received a booking.
+-- NOT EXISTS ensures returned events do not exist in the booking history,
+-- cancelled bookings still has booking history.
+SELECT
+  e.id AS event_id,
+  e.title as title,
+  e.category as category
+FROM
+  events e
+WHERE
+  NOT EXISTS (
+    SELECT
+      *
+    FROM
+      bookings b
+    WHERE
+      b.event_id = e.id
+  )
+ORDER BY
+  e.id ASC;

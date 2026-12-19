@@ -74,3 +74,13 @@ Explanation:
 The bookings table is joined to users through user id and to events through event id, both with INNER JOIN. Every booking has a valid user and a valid event because of the foreign keys, so no booking is lost. Confirmed and cancelled both bookings appear, and ORDER BY booking ID gives the required order.
 
 ---
+
+### Query 2: NOT EXISTS
+Requirement:  
+Find events that have never received a booking. An event with only cancelled bookings still has booking history.
+
+Explanation:  
+NOT EXISTS is used in a WHERE clause to filter events rows when subquery returns zero bookings rows.
+An event with only cancelled bookings still has booking history, so it is not returned. 
+
+---
