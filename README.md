@@ -20,7 +20,7 @@ Attributes:
 - id (Primary Key, auto-generated)
 - name (required)
 - email (Unique, required)
-- password (required, hashed)
+- password (hashed)
 - role (attendee or organizer, default attendee)
 - created_at, 
 - updated_at
@@ -32,7 +32,7 @@ Stores the events organized by the user whose role is organizer.
 Attributes:
 - id (Primary Key, auto-generated)
 - title (required)
-- description (required)
+- description
 - category (required)
 - date (required, timestamp for date and time)
 - location 
