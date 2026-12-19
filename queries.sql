@@ -37,3 +37,17 @@ WHERE
   )
 ORDER BY
   e.id ASC;
+
+
+-- Query 3
+-- Filter tech category events that have available seats and start on or after the fixed cutoff date and time with timezone.
+-- Return events records sorted by both date and event ID in ascending order
+SELECT
+  id as event_id, title, available_seats, price
+FROM
+  events
+WHERE
+  category = 'tech'
+  AND available_seats > 0
+  AND date >= '2027-02-01 09:00:00+06'
+ORDER BY date ASC, id ASC;

@@ -84,3 +84,25 @@ NOT EXISTS is used in a WHERE clause to filter events rows when subquery returns
 An event with only cancelled bookings still has booking history, so it is not returned. 
 
 ---
+
+### Query 3: WHERE, AND and ORDER BY
+Requirement: 
+Find tech category events that have at least one available seat and start on or after 1 February 2027 at 09:00 in Dhaka (2027-02-01 09:00:00+06).
+
+Explanation:  
+Three conditions 1. category is tech, 2. available seats is greater than zero, 3. event start date is on or after 2027-02-01 09:00:00+06 are joined with AND in WHERE clause.
+
+The >= operator includes events records that start on or after 2027-02-01 09:00:00+06.
+
+Events with zero available seats are filtered out.
+
+The result returns the event ID, title, available seats and price. It is sorted by event date, then by event ID, both in ascending order.
+
+---
+
+
+
+
+
+
+
