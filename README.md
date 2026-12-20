@@ -6,7 +6,7 @@ EventHive is a PostgreSQL database project for an event management system. We ca
 
 This project shows how to design a relational database using primary keys, foreign keys, and constraints. It covers important SQL concepts: INNER JOIN, NOT EXISTS, WHERE, AND, ORDER BY, GROUP BY, HAVING, COUNT, and SUM.
 
----
+
 ## Design Considerations
 - EventHive database has three tables: users, events, and bookings.
 - User with organizer role can create many events, but each event has one organizer.
@@ -20,7 +20,7 @@ This project shows how to design a relational database using primary keys, forei
 - All tables have automatic created_at and updated_at timestamps.
 
 
----
+
 ## Database Tables
 
 ### Users Table
@@ -66,7 +66,7 @@ Attributes:
 - status (confirmed or cancelled, default confirmed)
 - created_at, 
 - updated_at
----
+
 
 ## Table Relationships
 
@@ -77,12 +77,12 @@ Attributes:
 | Event → Bookings | 1:N | N:1 | An event can have zero or more bookings. Each booking is for one event. |
 | Users ↔ Events | M:N | M:N | A user can attend many events, and an event can have many attendees.|
 
----
+
 
 ## ERD
-[EventHive ERD](https://drawsql.app/teams/mithun-modak/diagrams/event-hive)
+[Link to EventHive ERD](https://drawsql.app/teams/mithun-modak/diagrams/event-hive)
 
----
+
 ## Explanation of Queries written in queries.sql file 
 
 All four queries are written in the queries.sql file, in order, and each one is labelled with a comment.
@@ -128,7 +128,24 @@ GROUP BY clause groups rows by event ID and event title so that events with the 
 HAVING clause filters grouped results to include only events with more than two confirmed bookings.
 ORDER BY clause sorts events by revenue from highest to lowest. If two events have the same revenue, the event with the smaller ID appears first.
 
----
+
+
+## Key Features
+- Three-table(users, events, bookings) database design with proper keys and constraints.
+- Booking total prices are saved at the time of booking without being affected by later price change. 
+- Seat availability is updated when bookings are confirmed or cancelled.
+- INNER JOIN, NOT EXISTS, WHERE, GROUP BY, HAVING, COUNT, and SUM have been used.
+- SQL queries have been tested in PostgreSQL with sample data.
+
+
+
+## Viva Video
+[Link to folder which includes 4 Viva Videos](https://drive.google.com/drive/folders/1iMeVe-Cv3hkUB6FKIjMSkTPMDiXhnahE?usp=sharing)
+
+
+
+## Conclusion
+EventHive is a simple event management database with three related tables. It shows how to manage events, bookings, available seats, ticket sales and revenue using PostgreSQL.
 
 
 
