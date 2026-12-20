@@ -2,15 +2,25 @@
 
 
 ## Project Overview
+EventHive is a PostgreSQL database project for an event management system. We can store data in users, events and bookings tables. User with organizer role can store events data and manage bookings data. We can find useful information such as which events have no bookings, which tech events have available seats, and how much revenue popular events have earned.
 
+This project shows how to design a relational database using primary keys, foreign keys, and constraints. It covers important SQL concepts: INNER JOIN, NOT EXISTS, WHERE, AND, ORDER BY, GROUP BY, HAVING, COUNT, and SUM.
 
 ---
-
 ## Design Considerations
+- EventHive database has three tables: users, events, and bookings.
+- User with organizer role can create many events, but each event has one organizer.
+- Both attendees and organizers can book events, but organizers cannot book their own events.
+- A user can book the same event more than once.
+- User roles and booking statuses use CHECK constraints.
+- Total seats of Event is considered as starting available seats for that event.
+- Confirmed bookings reduce available seats, while cancelled bookings restore them.
+- Cancelled bookings remain in the booking history but they are excluded from total tickets sold and revenue calculation.
+- Booking total price are saved at the time of booking. It is not affected by ticket prices change later.
+- All tables have automatic created_at and updated_at timestamps.
 
 
 ---
-
 ## Database Tables
 
 ### Users Table
@@ -45,7 +55,7 @@ Attributes:
 
 
 ### Bookings Table
-Stores every time a user book an event. Both roles(attendee or organizer) can book an event. An organizer can only book tickets for events run by other organizer. It links users and events tables.
+Stores every time a user book an event. Both roles(attendee or organizer) can book an event. An organizer can only book tickets for events run by other organizer. It is linked with users and events tables.
 
 Attributes:
 - id (Primary Key, auto-generated)
@@ -56,15 +66,26 @@ Attributes:
 - status (confirmed or cancelled, default confirmed)
 - created_at, 
 - updated_at
+---
+
+## Table Relationships
+
+| Relationship | Forward | Reverse | Meaning |
+|---|:---:|:---:|---|
+| User → Events | 1:N | N:1 | An organizer can run zero or more events. Each event has one organizer. |
+| User → Bookings | 1:N | N:1 | A user can make zero or more bookings. Each booking belongs to one user. |
+| Event → Bookings | 1:N | N:1 | An event can have zero or more bookings. Each booking is for one event. |
+| Users ↔ Events | M:N | M:N | A user can attend many events, and an event can have many attendees.|
 
 ---
 
+## ERD
+[EventHive ERD](https://drawsql.app/teams/mithun-modak/diagrams/event-hive)
 
-## queries.sql Explanation
+---
+## Explanation of Queries written in queries.sql file 
 
 All four queries are written in the queries.sql file, in order, and each one is labelled with a comment.
-
----
 
 ### Query 1: INNER JOIN
 Requirement:  
@@ -73,7 +94,6 @@ Show every booking with booking ID, attendee’s name, event ID, event title, ti
 Explanation:  
 The bookings table is joined to users through user id and to events through event id, both with INNER JOIN. Every booking has a valid user and a valid event because of the foreign keys, so no booking is lost. Confirmed and cancelled both bookings appear, and ORDER BY booking ID gives the required order.
 
----
 
 ### Query 2: NOT EXISTS
 Requirement:  
@@ -83,7 +103,6 @@ Explanation:
 NOT EXISTS is used in a WHERE clause to filter events rows when subquery returns zero bookings rows.
 An event with only cancelled bookings still has booking history, so it is not returned. 
 
----
 
 ### Query 3: WHERE, AND and ORDER BY
 Requirement: 
@@ -95,7 +114,6 @@ The >= operator includes events records that start on or after 2027-02-01 09:00:
 Events with zero available seats are filtered out.
 The result returns the event ID, title, available seats and price. It is sorted by event date, then by event ID, both in ascending order.
 
----
 
 ### Query 4: WHERE, GROUP BY, HAVING, COUNT and SUM
 Requirement:  
