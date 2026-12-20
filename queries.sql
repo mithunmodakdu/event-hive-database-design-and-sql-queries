@@ -51,3 +51,27 @@ WHERE
   AND available_seats > 0
   AND date >= '2027-02-01 09:00:00+06'
 ORDER BY date ASC, id ASC;
+
+
+-- Query 4
+-- Filter event wise confirmed bookings and calculate total tickets sold and revenue for each event.
+-- Show only events with more than two confirmed bookings, sorted by revenue descending and event ID ascending.
+SELECT
+  e.id AS event_id,
+  e.title AS title,
+  COUNT(b.id) AS confirmed_bookings,
+  SUM(b.tickets_booked) AS tickets_sold,
+  SUM(b.total_price) AS revenue
+FROM
+  events e
+  INNER JOIN bookings b ON e.id = b.event_id
+WHERE
+  b.status = 'confirmed'
+GROUP BY
+  e.id,
+  e.title
+HAVING
+  COUNT(b.id) > 2
+ORDER BY
+  revenue DESC,
+  event_id ASC;

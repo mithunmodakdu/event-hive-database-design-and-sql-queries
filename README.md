@@ -91,12 +91,24 @@ Find tech category events that have at least one available seat and start on or 
 
 Explanation:  
 Three conditions 1. category is tech, 2. available seats is greater than zero, 3. event start date is on or after 2027-02-01 09:00:00+06 are joined with AND in WHERE clause.
-
 The >= operator includes events records that start on or after 2027-02-01 09:00:00+06.
-
 Events with zero available seats are filtered out.
-
 The result returns the event ID, title, available seats and price. It is sorted by event date, then by event ID, both in ascending order.
+
+---
+
+### Query 4: WHERE, GROUP BY, HAVING, COUNT and SUM
+Requirement:  
+List events that have more than two confirmed bookings. For each qualifying event, display the event ID, title, number of confirmed bookings, total tickets sold, and total revenue generated from confirmed bookings. Keep events with the same title separate by grouping them using their event ID. Sort the results by revenue in descending order. If two events have the same revenue, sort them by event ID in ascending order.
+
+Explanation:  
+WHERE clause filters only confirmed bookings. 
+INNER JOIN connects the events and bookings tables using their event IDs.
+COUNT() function calculates the number of confirmed bookings. 
+SUM() function calculates the total tickets sold and total revenue for each event.
+GROUP BY clause groups rows by event ID and event title so that events with the same title remain separate.
+HAVING clause filters grouped results to include only events with more than two confirmed bookings.
+ORDER BY clause sorts events by revenue from highest to lowest. If two events have the same revenue, the event with the smaller ID appears first.
 
 ---
 
